@@ -5,6 +5,7 @@ import {
   Color,
   OrthographicCamera,
   Scene,
+  SpriteMaterial,
   Vector3,
   WebGLRenderer,
 } from 'three';
@@ -24,10 +25,23 @@ import type { GameScene } from './GameScene';
 
 export class MainWorldScene implements GameScene {
   private readonly scene = new Scene();
+  private readonly wireframeMaterial = new SpriteMaterial({ depthTest: false, depthWrite: false });
   private readonly camera = new OrthographicCamera(-8, 8, 5, -5, 0.1, 100);
   private readonly world = new World();
 
   constructor(renderer: WebGLRenderer) {
+    // Keep sprite billboarding and draw the two triangle outlines in sprite UV space.
+    this.wireframeMaterial.onBeforeCompile = (shader) => {
+      shader.vertexShader = 'varying vec2 wireUv;\n' + shader.vertexShader.replace(
+        '#include <uv_vertex>', '#include <uv_vertex>\nwireUv = uv;',
+      );
+      shader.fragmentShader = 'varying vec2 wireUv;\n' + shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `vec2 border = min(wireUv, 1.0 - wireUv) / fwidth(wireUv);
+         float diagonal = wireUv.x - wireUv.y;
+         if (min(border.x, border.y) > 1.0 && abs(diagonal) > 0.5 * fwidth(diagonal)) discard;`,
+      );
+    };
     this.scene.background = new Color(0x101826);
     this.camera.position.set(8, 8 * Math.sqrt(2 / 3), 8);
     this.camera.lookAt(0, 0, 0);
@@ -90,6 +104,12 @@ export class MainWorldScene implements GameScene {
       },
     });
     this.world.addSystem(new ThreeRenderSystem(renderer, this.scene, this.camera));
+  }
+
+  toggleWireframe(): boolean {
+    const enabled = this.scene.overrideMaterial === null;
+    this.scene.overrideMaterial = enabled ? this.wireframeMaterial : null;
+    return enabled;
   }
 
   update(deltaSeconds: number): void {

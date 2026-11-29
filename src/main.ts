@@ -11,6 +11,11 @@ const renderer = new WebGLRenderer({ canvas, antialias: false });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
 const activeScene = new MainWorldScene(renderer);
+const wireframeButton = document.querySelector<HTMLButtonElement>('#wireframe');
+if (!wireframeButton) throw new Error('Wireframe button was not found');
+wireframeButton.addEventListener('click', () => {
+  wireframeButton.setAttribute('aria-pressed', String(activeScene.toggleWireframe()));
+});
 
 function resize(): void {
   const width = canvas.clientWidth;

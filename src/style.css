@@ -22,3 +22,20 @@ canvas {
   height: 100dvh;
   touch-action: none;
 }
+
+#wireframe {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.4rem;
+  background: #101826;
+  color: white;
+  cursor: pointer;
+}
+
+#wireframe[aria-pressed='true'] {
+  background: #bae6fd;
+  color: #101826;
+}
