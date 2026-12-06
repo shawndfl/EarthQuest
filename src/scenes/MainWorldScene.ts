@@ -1,5 +1,5 @@
 import { CollisionSystem } from '../systems/CollisionSystem';
-import { TileLayoutSystem, tileSize, isometricOrder } from '../systems/TileLayoutSystem';
+import { TileLayoutSystem, tileSize } from '../systems/TileLayoutSystem';
 import {
   Color,
   OrthographicCamera,
@@ -15,6 +15,7 @@ import { CameraFollowSystem } from '../systems/CameraFollowSystem';
 import { PlayerMovementSystem } from '../systems/PlayerMovementSystem';
 import { RenderSyncSystem } from '../systems/RenderSyncSystem';
 import { SpriteAnimationSystem } from '../systems/SpriteAnimationSystem';
+import { SpriteSortingSystem } from '../systems/SpriteSortingSystem';
 import { ThreeRenderSystem } from '../systems/ThreeRenderSystem';
 import type { GameScene } from './GameScene';
 
@@ -85,16 +86,7 @@ export class MainWorldScene implements GameScene {
     this.world.addSystem(new CameraFollowSystem(this.camera, player));
     this.world.addSystem(new SpriteAnimationSystem());
     this.world.addSystem(new RenderSyncSystem());
-    this.world.addSystem({
-      update() {
-        if (!playerSprite?.sprite) return;
-        const { sprite, object } = playerSprite;
-        const { x, z } = object.position;
-        sprite.renderOrder = isometricOrder(x, z);
-        sprite.material.depthTest = false;
-        sprite.material.depthWrite = false;
-      },
-    });
+    this.world.addSystem(new SpriteSortingSystem());
     this.world.addSystem(new ThreeRenderSystem(renderer, this.scene, this.camera));
   }
 
