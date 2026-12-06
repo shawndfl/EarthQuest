@@ -1,4 +1,3 @@
-import { Collision } from '../components/Collision';
 import { CollisionSystem } from '../systems/CollisionSystem';
 import { TileLayoutSystem, tileSize, isometricOrder } from '../systems/TileLayoutSystem';
 import {
@@ -6,15 +5,11 @@ import {
   OrthographicCamera,
   Scene,
   SpriteMaterial,
-  Vector3,
   WebGLRenderer,
 } from 'three';
-import { MovementInput } from '../components/MovementInput';
-import { Player } from '../components/Player';
-import { Renderable } from '../components/Renderable';
 import { SpriteComponent } from '../components/SpriteComponent';
-import { Transform } from '../components/Transform';
 import { World } from '../ecs/World';
+import { PlayerBuilder } from '../entities/PlayerBuilder';
 import { KeyboardInputSystem } from '../systems/KeyboardInputSystem';
 import { CameraFollowSystem } from '../systems/CameraFollowSystem';
 import { PlayerMovementSystem } from '../systems/PlayerMovementSystem';
@@ -73,20 +68,17 @@ export class MainWorldScene implements GameScene {
     ]);
 
     void layout.load(this.scene).catch(console.error);
-    const player = this.world.createEntity();
-    const playerSprite = this.world.addComponent(
-      player,
-      new SpriteComponent('sprites/Sprite.json', {
+    const player = new PlayerBuilder(this.world)
+      .position(5 * tileSize, 0.03, 4 * tileSize)
+      .speed(5)
+      .collision(0.22)
+      .sprite('sprites/Sprite.json', {
         animation: 'Forward',
         pixelsPerUnit: 16,
-      }),
-    );
-    this.scene.add(playerSprite.object);
-    this.world.addComponent(player, new Transform(new Vector3(5 * tileSize, 0.03, 4 * tileSize)));
-    this.world.addComponent(player, new Collision(0.22));
-    this.world.addComponent(player, new Player(5));
-    this.world.addComponent(player, new MovementInput());
-    this.world.addComponent(player, new Renderable(playerSprite.object));
+      })
+      .build();
+    const playerSprite = this.world.getComponent(player, SpriteComponent);
+    if (playerSprite) this.scene.add(playerSprite.object);
     this.world.addSystem(new KeyboardInputSystem());
     this.world.addSystem(new PlayerMovementSystem(this.camera));
     this.world.addSystem(new CollisionSystem(layout));
@@ -95,9 +87,9 @@ export class MainWorldScene implements GameScene {
     this.world.addSystem(new RenderSyncSystem());
     this.world.addSystem({
       update() {
-        const sprite = playerSprite.sprite;
-        if (!sprite) return;
-        const { x, z } = playerSprite.object.position;
+        if (!playerSprite?.sprite) return;
+        const { sprite, object } = playerSprite;
+        const { x, z } = object.position;
         sprite.renderOrder = isometricOrder(x, z);
         sprite.material.depthTest = false;
         sprite.material.depthWrite = false;
