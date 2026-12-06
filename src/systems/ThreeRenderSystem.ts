@@ -1,5 +1,5 @@
 import { Camera, Scene, WebGLRenderer } from 'three';
-import type { System } from '../ecs/World';
+import type { System, UpdateEvent } from '../ecs/World';
 
 export class ThreeRenderSystem implements System {
   constructor(
@@ -8,7 +8,7 @@ export class ThreeRenderSystem implements System {
     private readonly camera: Camera,
   ) {}
 
-  update(): void {
+  update(_event: UpdateEvent): void {
     this.renderer.render(this.scene, this.camera);
   }
 }

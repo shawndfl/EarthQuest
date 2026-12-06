@@ -1,6 +1,6 @@
 import { Collision } from '../components/Collision';
 import { Camera, Vector3 } from 'three';
-import type { System, World } from '../ecs/World';
+import type { System, UpdateEvent } from '../ecs/World';
 import { MovementInput } from '../components/MovementInput';
 import { Player } from '../components/Player';
 import { SpriteComponent } from '../components/SpriteComponent';
@@ -13,7 +13,7 @@ export class PlayerMovementSystem implements System {
 
   constructor(private readonly camera: Camera) { }
 
-  update(world: World, deltaSeconds: number): void {
+  update({ world, deltaSeconds }: UpdateEvent): void {
     this.camera.getWorldDirection(this.cameraForward);
     this.cameraForward.y = 0;
     this.cameraForward.normalize();

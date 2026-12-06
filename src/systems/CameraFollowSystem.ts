@@ -1,6 +1,6 @@
 import { Camera, Vector3 } from 'three';
 import { Transform } from '../components/Transform';
-import type { Entity, System, World } from '../ecs/World';
+import type { Entity, System, UpdateEvent } from '../ecs/World';
 
 /** Keeps a camera at a fixed offset from an entity and aimed at it. */
 export class CameraFollowSystem implements System {
@@ -14,7 +14,7 @@ export class CameraFollowSystem implements System {
     this.offset.copy(camera.position).sub(initialTarget);
   }
 
-  update(world: World): void {
+  update({ world }: UpdateEvent): void {
     const transform = world.getComponent(this.target, Transform);
     if (!transform) return;
 

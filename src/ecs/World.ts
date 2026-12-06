@@ -1,8 +1,13 @@
 export type Entity = number;
 export type ComponentType<T> = abstract new (...args: never[]) => T;
 
+export interface UpdateEvent {
+  world: World;
+  deltaSeconds: number;
+}
+
 export interface System {
-  update(world: World, deltaSeconds: number): void;
+  update(event: UpdateEvent): void;
 }
 
 /**
@@ -70,8 +75,9 @@ export class World {
   }
 
   update(deltaSeconds: number): void {
+    const event: UpdateEvent = { world: this, deltaSeconds };
     for (const system of this.systems) {
-      system.update(this, deltaSeconds);
+      system.update(event);
     }
   }
 }

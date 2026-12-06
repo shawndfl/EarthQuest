@@ -1,12 +1,12 @@
 import { Collision } from '../components/Collision';
 import { Transform } from '../components/Transform';
-import type { System, World } from '../ecs/World';
+import type { System, UpdateEvent } from '../ecs/World';
 import { TileLayoutSystem, tileSize } from './TileLayoutSystem';
 
 export class CollisionSystem implements System {
   constructor(private readonly layout: TileLayoutSystem) { }
 
-  update(world: World): void {
+  update({ world }: UpdateEvent): void {
     for (const [, { position }, body] of world.query(Transform, Collision)) {
       for (const axis of ['x', 'z'] as const) {
         const delta = body.displacement[axis];
