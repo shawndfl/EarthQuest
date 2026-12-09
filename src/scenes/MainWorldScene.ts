@@ -1,7 +1,6 @@
 import { CollisionSystem } from '../systems/CollisionSystem';
 import { TileLayoutSystem, tileSize } from '../systems/TileLayoutSystem';
 import {
-  Color,
   OrthographicCamera,
   Scene,
   SpriteMaterial,
@@ -18,6 +17,8 @@ import { SpriteAnimationSystem } from '../systems/SpriteAnimationSystem';
 import { SpriteSortingSystem } from '../systems/SpriteSortingSystem';
 import { ThreeRenderSystem } from '../systems/ThreeRenderSystem';
 import type { GameScene } from './GameScene';
+import { BattleBackgroundSystem } from '../systems/BattleBackgroundSystem';
+import { BattleBackgroundComponent } from '../components/BattleBackgroundComponent';
 
 export class MainWorldScene implements GameScene {
   private readonly scene = new Scene();
@@ -38,7 +39,7 @@ export class MainWorldScene implements GameScene {
          if (min(border.x, border.y) > 1.0 && abs(diagonal) > 0.5 * fwidth(diagonal)) discard;`,
       );
     };
-    this.scene.background = new Color(0x101826);
+    this.scene.background = null;
     this.camera.position.set(8, 8 * Math.sqrt(2 / 3), 8);
     this.camera.lookAt(0, 0, 0);
     this.camera.updateMatrixWorld();
@@ -80,6 +81,11 @@ export class MainWorldScene implements GameScene {
       .build();
     const playerSprite = this.world.getComponent(player, SpriteComponent);
     if (playerSprite) this.scene.add(playerSprite.object);
+
+
+    const battleBackground = this.world.createEntity();
+    this.world.addComponent(battleBackground, new BattleBackgroundComponent())
+
     this.world.addSystem(new KeyboardInputSystem());
     this.world.addSystem(new PlayerMovementSystem(this.camera));
     this.world.addSystem(new CollisionSystem(layout));
@@ -87,6 +93,7 @@ export class MainWorldScene implements GameScene {
     this.world.addSystem(new SpriteAnimationSystem());
     this.world.addSystem(new RenderSyncSystem());
     this.world.addSystem(new SpriteSortingSystem());
+    this.world.addSystem(new BattleBackgroundSystem(renderer));
     this.world.addSystem(new ThreeRenderSystem(renderer, this.scene, this.camera));
   }
 
