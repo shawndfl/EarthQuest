@@ -6,13 +6,14 @@ import {
   type AsepriteSpriteOptions,
 } from '../assets';
 import type { AssetManager } from '../assets/AssetManager';
+import { Component } from './Component';
 
 export interface SpriteComponentOptions extends AsepriteSpriteOptions {
   imagePath?: string;
 }
 
 /** Owns the render root, loading, and animation state for an Aseprite sprite. */
-export class SpriteComponent {
+export class SpriteComponent extends Component {
   readonly object = new Group();
   readonly ready: Promise<void>;
   sprite?: AsepriteSprite;
@@ -23,6 +24,7 @@ export class SpriteComponent {
     options: SpriteComponentOptions = {},
     assets: AssetManager = assetManager,
   ) {
+    super();
     this.ready = this.load(assets, jsonPath, options).catch((error: unknown) => {
       this.error = error;
       console.error(`Unable to load sprite sheet "${jsonPath}"`, error);
