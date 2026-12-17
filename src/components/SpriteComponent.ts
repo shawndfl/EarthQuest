@@ -14,6 +14,9 @@ export interface SpriteComponentOptions extends AsepriteSpriteOptions {
 
 /** Owns the render root, loading, and animation state for an Aseprite sprite. */
 export class SpriteComponent extends Component {
+  /**
+   * The mesh group for this sprite
+   */
   readonly object = new Group();
   readonly ready: Promise<void>;
   sprite?: AsepriteSprite;

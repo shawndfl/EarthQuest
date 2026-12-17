@@ -19,23 +19,33 @@ export class PlayerMovementSystem implements System {
     this.cameraForward.normalize();
     this.cameraRight.crossVectors(this.cameraForward, this.camera.up).normalize();
 
+    // loop over all the players.
     for (const [entity, transform, player, input] of world.query(
       Transform,
       Player,
       MovementInput,
     )) {
+
+      // get the sprite for this player
       const sprite = world.getComponent(entity, SpriteComponent);
-      if (sprite) this.updateAnimation(sprite, input);
+      if (sprite) {
+        this.updateAnimation(sprite, input);
+      }
 
       this.movement
         .copy(this.cameraRight)
         .multiplyScalar(input.horizontal)
         .addScaledVector(this.cameraForward, input.vertical);
       if (this.movement.lengthSq() > 0) {
+
         this.movement.normalize();
         const body = world.getComponent(entity, Collision);
-        if (body) body.displacement.copy(this.movement).multiplyScalar(player.speed * deltaSeconds);
-        else transform.position.addScaledVector(this.movement, player.speed * deltaSeconds);
+        if (body) {
+          body.displacement.copy(this.movement).multiplyScalar(player.speed * deltaSeconds);
+        }
+        else {
+          transform.position.addScaledVector(this.movement, player.speed * deltaSeconds);
+        }
       }
     }
   }

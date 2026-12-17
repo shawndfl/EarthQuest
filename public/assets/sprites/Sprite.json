@@ -1,526 +1,534 @@
 { "frames": {
-   "Sprite 0.aseprite": {
-    "frame": { "x": 1, "y": 1, "w": 16, "h": 24 },
+   "Sprite (Animation) 0.aseprite": {
+    "frame": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
-    "duration": 100
+    "duration": 200
+   },
+   "Sprite (Animation) 1.aseprite": {
+    "frame": { "x": 16, "y": 0, "w": 16, "h": 24 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
+    "sourceSize": { "w": 16, "h": 24 },
+    "duration": 200
    },
-   "Sprite 1.aseprite": {
-    "frame": { "x": 19, "y": 1, "w": 16, "h": 24 },
+   "Sprite (Animation) 2.aseprite": {
+    "frame": { "x": 32, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 2.aseprite": {
-    "frame": { "x": 37, "y": 1, "w": 16, "h": 24 },
+   "Sprite (Animation) 3.aseprite": {
+    "frame": { "x": 48, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 3.aseprite": {
-    "frame": { "x": 55, "y": 1, "w": 16, "h": 24 },
+   "Sprite (Animation) 4.aseprite": {
+    "frame": { "x": 64, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 4.aseprite": {
-    "frame": { "x": 73, "y": 1, "w": 16, "h": 24 },
+   "Sprite (Animation) 5.aseprite": {
+    "frame": { "x": 80, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 5.aseprite": {
-    "frame": { "x": 91, "y": 1, "w": 16, "h": 24 },
+   "Sprite (Animation) 6.aseprite": {
+    "frame": { "x": 96, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 6.aseprite": {
-    "frame": { "x": 109, "y": 1, "w": 16, "h": 24 },
+   "Sprite (Animation) 7.aseprite": {
+    "frame": { "x": 112, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 7.aseprite": {
-    "frame": { "x": 127, "y": 1, "w": 16, "h": 24 },
+   "Sprite (Animation) 8.aseprite": {
+    "frame": { "x": 128, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 8.aseprite": {
-    "frame": { "x": 145, "y": 1, "w": 16, "h": 24 },
+   "Sprite (Animation) 9.aseprite": {
+    "frame": { "x": 144, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 9.aseprite": {
-    "frame": { "x": 1, "y": 27, "w": 16, "h": 24 },
+   "Sprite (Animation) 10.aseprite": {
+    "frame": { "x": 160, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 10.aseprite": {
-    "frame": { "x": 19, "y": 27, "w": 16, "h": 24 },
+   "Sprite (Animation) 11.aseprite": {
+    "frame": { "x": 176, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 11.aseprite": {
-    "frame": { "x": 37, "y": 27, "w": 16, "h": 24 },
+   "Sprite (Animation) 12.aseprite": {
+    "frame": { "x": 192, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 12.aseprite": {
-    "frame": { "x": 55, "y": 27, "w": 16, "h": 24 },
+   "Sprite (Animation) 13.aseprite": {
+    "frame": { "x": 208, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 13.aseprite": {
-    "frame": { "x": 73, "y": 27, "w": 16, "h": 24 },
+   "Sprite (Animation) 14.aseprite": {
+    "frame": { "x": 224, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 14.aseprite": {
-    "frame": { "x": 91, "y": 27, "w": 16, "h": 24 },
+   "Sprite (Animation) 15.aseprite": {
+    "frame": { "x": 240, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 15.aseprite": {
-    "frame": { "x": 109, "y": 27, "w": 16, "h": 24 },
+   "Sprite (Animation) 16.aseprite": {
+    "frame": { "x": 256, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 16.aseprite": {
-    "frame": { "x": 127, "y": 27, "w": 16, "h": 24 },
+   "Sprite (Animation) 17.aseprite": {
+    "frame": { "x": 272, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 17.aseprite": {
-    "frame": { "x": 145, "y": 27, "w": 16, "h": 24 },
+   "Sprite (Animation) 18.aseprite": {
+    "frame": { "x": 288, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 18.aseprite": {
-    "frame": { "x": 1, "y": 53, "w": 16, "h": 24 },
+   "Sprite (Animation) 19.aseprite": {
+    "frame": { "x": 304, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 19.aseprite": {
-    "frame": { "x": 19, "y": 53, "w": 16, "h": 24 },
+   "Sprite (Animation) 20.aseprite": {
+    "frame": { "x": 320, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 20.aseprite": {
-    "frame": { "x": 37, "y": 53, "w": 16, "h": 24 },
+   "Sprite (Animation) 21.aseprite": {
+    "frame": { "x": 336, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 21.aseprite": {
-    "frame": { "x": 55, "y": 53, "w": 16, "h": 24 },
+   "Sprite (Animation) 22.aseprite": {
+    "frame": { "x": 352, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 22.aseprite": {
-    "frame": { "x": 73, "y": 53, "w": 16, "h": 24 },
+   "Sprite (Animation) 23.aseprite": {
+    "frame": { "x": 368, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 23.aseprite": {
-    "frame": { "x": 91, "y": 53, "w": 16, "h": 24 },
+   "Sprite (Animation) 24.aseprite": {
+    "frame": { "x": 384, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 24.aseprite": {
-    "frame": { "x": 109, "y": 53, "w": 16, "h": 24 },
+   "Sprite (Animation) 25.aseprite": {
+    "frame": { "x": 400, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 25.aseprite": {
-    "frame": { "x": 127, "y": 53, "w": 16, "h": 24 },
+   "Sprite (Animation) 26.aseprite": {
+    "frame": { "x": 416, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 26.aseprite": {
-    "frame": { "x": 145, "y": 53, "w": 16, "h": 24 },
+   "Sprite (Animation) 27.aseprite": {
+    "frame": { "x": 432, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 27.aseprite": {
-    "frame": { "x": 1, "y": 79, "w": 16, "h": 24 },
+   "Sprite (Animation) 28.aseprite": {
+    "frame": { "x": 448, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 28.aseprite": {
-    "frame": { "x": 19, "y": 79, "w": 16, "h": 24 },
+   "Sprite (Animation) 29.aseprite": {
+    "frame": { "x": 464, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 29.aseprite": {
-    "frame": { "x": 37, "y": 79, "w": 16, "h": 24 },
+   "Sprite (Animation) 30.aseprite": {
+    "frame": { "x": 480, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 30.aseprite": {
-    "frame": { "x": 55, "y": 79, "w": 16, "h": 24 },
+   "Sprite (Animation) 31.aseprite": {
+    "frame": { "x": 496, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 31.aseprite": {
-    "frame": { "x": 73, "y": 79, "w": 16, "h": 24 },
+   "Sprite (Animation) 32.aseprite": {
+    "frame": { "x": 512, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 32.aseprite": {
-    "frame": { "x": 91, "y": 79, "w": 16, "h": 24 },
+   "Sprite (Animation) 33.aseprite": {
+    "frame": { "x": 528, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 33.aseprite": {
-    "frame": { "x": 109, "y": 79, "w": 16, "h": 24 },
+   "Sprite (Animation) 34.aseprite": {
+    "frame": { "x": 544, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 34.aseprite": {
-    "frame": { "x": 127, "y": 79, "w": 16, "h": 24 },
+   "Sprite (Animation) 35.aseprite": {
+    "frame": { "x": 560, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 35.aseprite": {
-    "frame": { "x": 145, "y": 79, "w": 16, "h": 24 },
+   "Sprite (Animation) 36.aseprite": {
+    "frame": { "x": 576, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 36.aseprite": {
-    "frame": { "x": 1, "y": 105, "w": 16, "h": 24 },
+   "Sprite (Animation) 37.aseprite": {
+    "frame": { "x": 592, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 37.aseprite": {
-    "frame": { "x": 19, "y": 105, "w": 16, "h": 24 },
+   "Sprite (Animation) 38.aseprite": {
+    "frame": { "x": 608, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 38.aseprite": {
-    "frame": { "x": 37, "y": 105, "w": 16, "h": 24 },
+   "Sprite (Animation) 39.aseprite": {
+    "frame": { "x": 624, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 39.aseprite": {
-    "frame": { "x": 55, "y": 105, "w": 16, "h": 24 },
+   "Sprite (Animation) 40.aseprite": {
+    "frame": { "x": 640, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 40.aseprite": {
-    "frame": { "x": 73, "y": 105, "w": 16, "h": 24 },
+   "Sprite (Animation) 41.aseprite": {
+    "frame": { "x": 656, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 41.aseprite": {
-    "frame": { "x": 91, "y": 105, "w": 16, "h": 24 },
+   "Sprite (Animation) 42.aseprite": {
+    "frame": { "x": 672, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 42.aseprite": {
-    "frame": { "x": 109, "y": 105, "w": 16, "h": 24 },
+   "Sprite (Animation) 43.aseprite": {
+    "frame": { "x": 688, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 43.aseprite": {
-    "frame": { "x": 127, "y": 105, "w": 16, "h": 24 },
+   "Sprite (Animation) 44.aseprite": {
+    "frame": { "x": 704, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 44.aseprite": {
-    "frame": { "x": 145, "y": 105, "w": 16, "h": 24 },
+   "Sprite (Animation) 45.aseprite": {
+    "frame": { "x": 720, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 45.aseprite": {
-    "frame": { "x": 1, "y": 131, "w": 16, "h": 24 },
+   "Sprite (Animation) 46.aseprite": {
+    "frame": { "x": 736, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 46.aseprite": {
-    "frame": { "x": 19, "y": 131, "w": 16, "h": 24 },
+   "Sprite (Animation) 47.aseprite": {
+    "frame": { "x": 752, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 47.aseprite": {
-    "frame": { "x": 37, "y": 131, "w": 16, "h": 24 },
+   "Sprite (Animation) 48.aseprite": {
+    "frame": { "x": 768, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 48.aseprite": {
-    "frame": { "x": 55, "y": 131, "w": 16, "h": 24 },
+   "Sprite (Animation) 49.aseprite": {
+    "frame": { "x": 784, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 49.aseprite": {
-    "frame": { "x": 73, "y": 131, "w": 16, "h": 24 },
+   "Sprite (Animation) 50.aseprite": {
+    "frame": { "x": 800, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 50.aseprite": {
-    "frame": { "x": 91, "y": 131, "w": 16, "h": 24 },
+   "Sprite (Animation) 51.aseprite": {
+    "frame": { "x": 816, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 51.aseprite": {
-    "frame": { "x": 109, "y": 131, "w": 16, "h": 24 },
+   "Sprite (Animation) 52.aseprite": {
+    "frame": { "x": 832, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 52.aseprite": {
-    "frame": { "x": 127, "y": 131, "w": 16, "h": 24 },
+   "Sprite (Animation) 53.aseprite": {
+    "frame": { "x": 848, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 53.aseprite": {
-    "frame": { "x": 145, "y": 131, "w": 16, "h": 24 },
+   "Sprite (Animation) 54.aseprite": {
+    "frame": { "x": 864, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 54.aseprite": {
-    "frame": { "x": 1, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 55.aseprite": {
+    "frame": { "x": 880, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 55.aseprite": {
-    "frame": { "x": 19, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 56.aseprite": {
+    "frame": { "x": 896, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 56.aseprite": {
-    "frame": { "x": 19, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 57.aseprite": {
+    "frame": { "x": 912, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 57.aseprite": {
-    "frame": { "x": 37, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 58.aseprite": {
+    "frame": { "x": 928, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 58.aseprite": {
-    "frame": { "x": 55, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 59.aseprite": {
+    "frame": { "x": 944, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 59.aseprite": {
-    "frame": { "x": 73, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 60.aseprite": {
+    "frame": { "x": 960, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 60.aseprite": {
-    "frame": { "x": 91, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 61.aseprite": {
+    "frame": { "x": 976, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 61.aseprite": {
-    "frame": { "x": 109, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 62.aseprite": {
+    "frame": { "x": 992, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 62.aseprite": {
-    "frame": { "x": 127, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 63.aseprite": {
+    "frame": { "x": 1008, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 63.aseprite": {
-    "frame": { "x": 145, "y": 157, "w": 16, "h": 24 },
+   "Sprite (Animation) 64.aseprite": {
+    "frame": { "x": 1024, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 64.aseprite": {
-    "frame": { "x": 1, "y": 183, "w": 16, "h": 24 },
+   "Sprite (Animation) 65.aseprite": {
+    "frame": { "x": 1040, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
     "sourceSize": { "w": 16, "h": 24 },
     "duration": 100
    },
-   "Sprite 65.aseprite": {
-    "frame": { "x": 19, "y": 183, "w": 16, "h": 24 },
+   "Sprite (Animation) 66.aseprite": {
+    "frame": { "x": 1056, "y": 0, "w": 16, "h": 24 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 24 },
@@ -533,7 +541,7 @@
   "version": "1.3.18.6-10-g9cf3c128f-dev",
   "image": "Sprite.png",
   "format": "RGBA8888",
-  "size": { "w": 162, "h": 208 },
+  "size": { "w": 1072, "h": 24 },
   "scale": "1",
   "frameTags": [
    { "name": "Forward", "from": 0, "to": 1, "direction": "forward", "color": "#000000ff" },
@@ -542,7 +550,11 @@
    { "name": "BackLeft", "from": 6, "to": 7, "direction": "forward", "color": "#000000ff" },
    { "name": "Back", "from": 8, "to": 9, "direction": "forward", "color": "#000000ff" },
    { "name": "Win", "from": 23, "to": 23, "direction": "forward", "color": "#000000ff" },
-   { "name": "Suprise", "from": 24, "to": 25, "direction": "forward", "color": "#000000ff" }
+   { "name": "Suprise", "from": 24, "to": 25, "direction": "forward", "color": "#000000ff" },
+   { "name": "Shadow", "from": 66, "to": 66, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Animation", "opacity": 255, "blendMode": "normal" }
   ],
   "slices": [
   ]

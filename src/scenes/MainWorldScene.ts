@@ -19,6 +19,8 @@ import { ThreeRenderSystem } from '../systems/ThreeRenderSystem';
 import type { GameScene } from './GameScene';
 import { BattleBackgroundSystem } from '../systems/BattleBackgroundSystem';
 import { BattleBackgroundComponent } from '../components/BattleBackgroundComponent';
+import { ShadowBuilder } from '../entities/ShadowBuilder';
+import { Transform } from '../components/Transform';
 
 export class MainWorldScene implements GameScene {
   private readonly scene = new Scene();
@@ -70,6 +72,8 @@ export class MainWorldScene implements GameScene {
     ]);
 
     void layout.load(this.scene).catch(console.error);
+
+    // create the player
     const player = new PlayerBuilder(this.world)
       .position(5 * tileSize, 0.03, 4 * tileSize)
       .speed(5)
@@ -80,7 +84,18 @@ export class MainWorldScene implements GameScene {
       })
       .build();
     const playerSprite = this.world.getComponent(player, SpriteComponent);
-    if (playerSprite) this.scene.add(playerSprite.object);
+    if (playerSprite) {
+      this.scene.add(playerSprite.object);
+    }
+
+    // create the shadow for the player
+    const shadow = new ShadowBuilder(this.world).parent(this.world.getComponent(player, Transform)!).build()
+    const shadowSprite = this.world.getComponent(shadow, SpriteComponent);
+    if (shadowSprite) {
+      this.scene.add(shadowSprite.object)
+    }
+
+
 
 
     const battleBackground = this.world.createEntity();

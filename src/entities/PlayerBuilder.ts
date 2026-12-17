@@ -40,7 +40,8 @@ export class PlayerBuilder {
 
   build(): Entity {
     const entity = this.world.createEntity();
-    this.world.addComponent(entity, new Transform(this.spawnPosition.clone()));
+    const transform = new Transform(this.spawnPosition.clone());
+    this.world.addComponent(entity, transform);
     this.world.addComponent(entity, new Player(this.movementSpeed));
     this.world.addComponent(entity, new MovementInput());
 
@@ -55,6 +56,31 @@ export class PlayerBuilder {
       this.world.addComponent(entity, new Renderable(sprite.object));
     }
 
+    this.BuildShadow(transform);
+    //const spriteShadow = this.world.addComponent(entity, new SpriteComponent('sprites/Sprite.json', {
+    //  animation: 'Shadow',
+    //  pixelsPerUnit: 16,
+    //}));
+    //spriteShadow.object.position.copy(this.spawnPosition);
+    //this.world.addComponent(entity, new Renderable(spriteShadow.object));
+
     return entity;
+  }
+
+  /**
+   * Creates a blob shadow under the player
+   * @returns 
+   */
+  protected BuildShadow(parentTransform: Transform): Entity {
+    const shadowEntity = this.world.createEntity();
+    const spriteShadow = this.world.addComponent(shadowEntity, new SpriteComponent('sprites/Sprite.json', {
+      animation: 'Shadow',
+      pixelsPerUnit: 16,
+    }));
+    spriteShadow.object.position.copy(this.spawnPosition);
+    this.world.addComponent(shadowEntity, new Renderable(spriteShadow.object));
+    this.world.addComponent(shadowEntity, new Transform(this.spawnPosition, parentTransform.object3D))
+
+    return shadowEntity;
   }
 }

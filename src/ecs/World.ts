@@ -31,13 +31,21 @@ export class World {
   }
 
   addComponent<T extends object>(entity: Entity, component: T): T {
-    if (!this.entities.has(entity)) throw new Error(`Entity ${entity} does not exist`);
+    if (!this.entities.has(entity)) {
+      throw new Error(`Entity ${entity} does not exist`);
+    }
+
     const type = component.constructor as ComponentType<T>;
     let store = this.components.get(type) as Map<Entity, T> | undefined;
     if (!store) {
       store = new Map<Entity, T>();
       this.components.set(type, store as Map<Entity, unknown>);
     }
+
+    if (store.has(entity)) {
+      console.warn('replacing existing component with new one for ' + entity + ' component ' + (typeof type))
+    }
+
     store.set(entity, component);
     return component;
   }

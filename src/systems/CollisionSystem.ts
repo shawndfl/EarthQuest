@@ -1,7 +1,19 @@
+import type { Vector2 } from 'three';
 import { Collision } from '../components/Collision';
 import { Transform } from '../components/Transform';
 import type { System, UpdateEvent } from '../ecs/World';
 import { TileLayoutSystem, tileSize } from './TileLayoutSystem';
+
+export interface Bounds {
+  start: Vector2;
+  end: Vector2;
+}
+
+export interface CollisionData {
+  staticBounds: Bounds[][],
+  increaseLevelBounds: Bounds[],
+  decreaseLevelBounds: Bounds[],
+}
 
 export class CollisionSystem implements System {
   constructor(private readonly layout: TileLayoutSystem) { }
