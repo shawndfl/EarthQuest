@@ -1,0 +1,25 @@
+{
+  "tiles": {
+    "Yellow-Glass-0": {
+      "type": "free"
+    },
+    "Yellow-Floor-1": {},
+    "Yellow-Half-2": {},
+    "Yellow-Cube-3": {},
+    "Yellow-RamUp-4": {},
+    "Yellow--5": {},
+    "Yellow-Wall-6": {},
+    "Yellow--7": {},
+    "Blocks-Glass-0": {},
+    "Blocks-Floor-1": {},
+    "Blocks-Half-2": {},
+    "Blocks-Cube-3": {
+      "type": "solid",
+      "collision": [16, 15, 31, 24, 16, 31, 0, 23]
+    },
+    "Blocks-RamUp-4": {},
+    "Blocks--5": {},
+    "Blocks-Wall-6": {},
+    "Blocks--7": {}
+  }
+}

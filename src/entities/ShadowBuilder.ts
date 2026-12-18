@@ -22,7 +22,7 @@ export class ShadowBuilder {
 
   build(): Entity {
     const entity = this.world.createEntity();
-    const transform = new Transform(new Vector3(), this.parentTransform?.object3D);
+    const transform = new Transform(new Vector3(0, -.2, 0), this.parentTransform?.object3D);
     this.world.addComponent(entity, transform);
 
     const sprite = this.world.addComponent(entity, new SpriteComponent('sprites/Sprite.json', {

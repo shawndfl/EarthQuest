@@ -3,6 +3,7 @@ import { MovementInput } from '../components/MovementInput';
 
 const INPUT_KEYS = new Set([
   'w', 'a', 's', 'd', 'e',
+  ' ',
   'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
 ]);
 
@@ -12,29 +13,51 @@ function normalizeKey(key: string): string {
 
 export class KeyboardInputSystem implements System {
   private readonly pressed = new Set<string>();
+  private readonly down = new Set<string>();
 
   constructor(target: Window = window) {
+
     target.addEventListener('keydown', (event) => {
       const key = normalizeKey(event.key);
-      if (!INPUT_KEYS.has(key)) return;
+      if (!INPUT_KEYS.has(key)) {
+        return;
+      }
       event.preventDefault();
-      this.pressed.add(key);
+      this.down.add(key);
     });
-    target.addEventListener('keyup', (event) => this.pressed.delete(normalizeKey(event.key)));
-    target.addEventListener('blur', () => this.pressed.clear());
+
+    target.addEventListener('keyup', (event) => {
+      const key = normalizeKey(event.key);
+      if (this.down.has(key)) {
+        this.pressed.add(key);
+      }
+      this.down.delete(key)
+    });
+    target.addEventListener('blur', () => {
+      this.pressed.clear()
+      this.down.clear()
+    });
   }
 
   update({ world }: UpdateEvent): void {
     const horizontal =
-      Number(this.pressed.has('d') || this.pressed.has('ArrowRight')) -
-      Number(this.pressed.has('a') || this.pressed.has('ArrowLeft'));
+      Number(this.down.has('d') || this.down.has('ArrowRight')) -
+      Number(this.down.has('a') || this.down.has('ArrowLeft'));
     const vertical =
-      Number(this.pressed.has('w') || this.pressed.has('ArrowUp')) -
-      Number(this.pressed.has('s') || this.pressed.has('ArrowDown'));
-    const weapon = this.pressed.has('e');
+      Number(this.down.has('w') || this.down.has('ArrowUp')) -
+      Number(this.down.has('s') || this.down.has('ArrowDown'));
+
+    const weapon = Number(this.pressed.has('e'));
+    const jumping = Number(this.down.has(' '));
+    const jumped = Number(this.pressed.has(' '));
     for (const [, input] of world.query(MovementInput)) {
       input.horizontal = horizontal;
       input.vertical = vertical;
+      input.jumping = jumping;
+      input.jumped = jumped
+      input.weapon = weapon;
     }
+
+    this.pressed.clear();
   }
 }

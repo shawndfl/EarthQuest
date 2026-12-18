@@ -36,8 +36,12 @@ export class PlayerMovementSystem implements System {
         .copy(this.cameraRight)
         .multiplyScalar(input.horizontal)
         .addScaledVector(this.cameraForward, input.vertical);
-      if (this.movement.lengthSq() > 0) {
 
+
+      if (input.weapon) {
+        console.debug('weapon ' + input.weapon)
+      }
+      if (this.movement.lengthSq() > 0) {
         this.movement.normalize();
         const body = world.getComponent(entity, Collision);
         if (body) {
@@ -46,6 +50,20 @@ export class PlayerMovementSystem implements System {
         else {
           transform.position.addScaledVector(this.movement, player.speed * deltaSeconds);
         }
+      }
+
+      if (input.jumping) {
+
+        transform.position.y = 1;
+        transform.object3D.children.forEach(c => c.position.y = -1)
+        console.debug('jumping ' + input.jumping)
+      }
+
+      if (input.jumped) {
+
+        transform.position.y = 0;
+        transform.object3D.children.forEach(c => c.position.y = 0)
+        console.debug('jumped ' + input.jumped)
       }
     }
   }

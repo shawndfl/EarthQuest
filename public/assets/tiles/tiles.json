@@ -1,5 +1,5 @@
 { "frames": {
-   "tiles (Layer 1) 0.aseprite": {
+   "Yellow-Glass-0": {
     "frame": { "x": 0, "y": 0, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -7,7 +7,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (Layer 1) 1.aseprite": {
+   "Yellow-Floor-1": {
     "frame": { "x": 32, "y": 0, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -15,7 +15,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (Layer 1) 2.aseprite": {
+   "Yellow-Half-2": {
     "frame": { "x": 64, "y": 0, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -23,7 +23,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (Layer 1) 3.aseprite": {
+   "Yellow-Cube-3": {
     "frame": { "x": 96, "y": 0, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -31,7 +31,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (Layer 1) 4.aseprite": {
+   "Yellow-RamUp-4": {
     "frame": { "x": 128, "y": 0, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -39,7 +39,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (Layer 1) 5.aseprite": {
+   "Yellow--5": {
     "frame": { "x": 160, "y": 0, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -47,7 +47,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (Layer 1) 6.aseprite": {
+   "Yellow-Wall-6": {
     "frame": { "x": 192, "y": 0, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -55,7 +55,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (Layer 1) 7.aseprite": {
+   "Yellow--7": {
     "frame": { "x": 224, "y": 0, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -63,7 +63,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (CollisionMask) 0.aseprite": {
+   "Blocks-Glass-0": {
     "frame": { "x": 0, "y": 32, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -71,7 +71,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (CollisionMask) 1.aseprite": {
+   "Blocks-Floor-1": {
     "frame": { "x": 32, "y": 32, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -79,7 +79,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (CollisionMask) 2.aseprite": {
+   "Blocks-Half-2": {
     "frame": { "x": 64, "y": 32, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -87,7 +87,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (CollisionMask) 3.aseprite": {
+   "Blocks-Cube-3": {
     "frame": { "x": 96, "y": 32, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -95,7 +95,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (CollisionMask) 4.aseprite": {
+   "Blocks-RamUp-4": {
     "frame": { "x": 128, "y": 32, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -103,7 +103,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (CollisionMask) 5.aseprite": {
+   "Blocks--5": {
     "frame": { "x": 160, "y": 32, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -111,7 +111,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (CollisionMask) 6.aseprite": {
+   "Blocks-Wall-6": {
     "frame": { "x": 192, "y": 32, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -119,7 +119,7 @@
     "sourceSize": { "w": 32, "h": 32 },
     "duration": 100
    },
-   "tiles (CollisionMask) 7.aseprite": {
+   "Blocks--7": {
     "frame": { "x": 224, "y": 32, "w": 32, "h": 32 },
     "rotated": false,
     "trimmed": false,
@@ -136,10 +136,16 @@
   "size": { "w": 256, "h": 64 },
   "scale": "1",
   "frameTags": [
+   { "name": "-Glass-", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "-Floor-", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "-Half-", "from": 2, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "-Cube-", "from": 3, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "-RamUp-", "from": 4, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "-Wall-", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" }
   ],
   "layers": [
-   { "name": "Layer 1", "opacity": 255, "blendMode": "normal" },
-   { "name": "CollisionMask", "opacity": 255, "blendMode": "normal" }
+   { "name": "Yellow", "opacity": 255, "blendMode": "normal" },
+   { "name": "Blocks", "opacity": 255, "blendMode": "normal" }
   ],
   "slices": [
   ]

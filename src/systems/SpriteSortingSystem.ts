@@ -11,7 +11,7 @@ export class SpriteSortingSystem implements System {
     for (const [, { position }, { sprite }] of world.query(Transform, SpriteComponent)) {
       if (!sprite) continue;
 
-      sprite.renderOrder = isometricOrder(position.x, position.z);
+      sprite.renderOrder = isometricOrder(position.x, position.y, position.z);
       sprite.material.depthTest = false;
       sprite.material.depthWrite = false;
     }

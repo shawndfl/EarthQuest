@@ -2,6 +2,6 @@
 export const tileSize = Math.SQRT2;
 
 // The fixed isometric camera looks down both grid axes equally.
-export function isometricOrder(x: number, z: number): number {
-  return (x + z) / tileSize;
+export function isometricOrder(x: number, y: number, z: number): number {
+  return (x + z + y) / tileSize;
 }
