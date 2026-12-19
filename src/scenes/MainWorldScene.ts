@@ -4,10 +4,11 @@ import {
   OrthographicCamera,
   Scene,
   SpriteMaterial,
+  Vector3,
   WebGLRenderer,
 } from 'three';
 import { SpriteComponent } from '../components/SpriteComponent';
-import { World } from '../ecs/World';
+import { World, type Entity } from '../ecs/World';
 import { PlayerBuilder } from '../entities/PlayerBuilder';
 import { KeyboardInputSystem } from '../systems/KeyboardInputSystem';
 import { CameraFollowSystem } from '../systems/CameraFollowSystem';
@@ -20,13 +21,14 @@ import type { GameScene } from './GameScene';
 import { BattleBackgroundSystem } from '../systems/BattleBackgroundSystem';
 import { BattleBackgroundComponent } from '../components/BattleBackgroundComponent';
 import { ShadowBuilder } from '../entities/ShadowBuilder';
-import { Transform } from '../components/Transform';
+import { Shadow } from '../components/Shadow';
 
 export class MainWorldScene implements GameScene {
   private readonly scene = new Scene();
   private readonly wireframeMaterial = new SpriteMaterial({ depthTest: false, depthWrite: false });
   private readonly camera = new OrthographicCamera(-8, 8, 5, -5, 0.1, 100);
   private readonly world = new World();
+  private getCameraTargetEntity?: () => Entity;
 
   constructor(renderer: WebGLRenderer) {
     // Keep sprite billboarding and draw the two triangle outlines in sprite UV space.
@@ -73,9 +75,32 @@ export class MainWorldScene implements GameScene {
 
     void layout.load(this.scene).catch(console.error);
 
+    this.createPlayer();
+
+    const battleBackground = this.world.createEntity();
+    this.world.addComponent(battleBackground, new BattleBackgroundComponent())
+
+    this.world.addSystem(new KeyboardInputSystem());
+    this.world.addSystem(new PlayerMovementSystem(this.camera));
+    this.world.addSystem(new CollisionSystem(layout));
+    if (this.getCameraTargetEntity) {
+      this.world.addSystem(new CameraFollowSystem(this.camera, this.getCameraTargetEntity()));
+    }
+    this.world.addSystem(new SpriteAnimationSystem());
+    this.world.addSystem(new RenderSyncSystem());
+    this.world.addSystem(new SpriteSortingSystem());
+    this.world.addSystem(new BattleBackgroundSystem(renderer));
+    this.world.addSystem(new ThreeRenderSystem(renderer, this.scene, this.camera));
+  }
+
+  /**
+   * Creates the player and its shadow
+   */
+  createPlayer(): void {
+    const spawnPosition = new Vector3(5 * tileSize, 0.03, 4 * tileSize)
     // create the player
     const player = new PlayerBuilder(this.world)
-      .position(5 * tileSize, 0.03, 4 * tileSize)
+      .position(spawnPosition.x, spawnPosition.y, spawnPosition.z)
       .speed(5)
       .collision(0.22)
       .sprite('sprites/Sprite.json', {
@@ -89,25 +114,18 @@ export class MainWorldScene implements GameScene {
     }
 
     // create the shadow for the player
-    const shadow = new ShadowBuilder(this.world).parent(this.world.getComponent(player, Transform)!).build()
+    const shadow = new ShadowBuilder(this.world).position(spawnPosition.x, spawnPosition.y - .2, spawnPosition.z)
+      .build()
     const shadowSprite = this.world.getComponent(shadow, SpriteComponent);
     if (shadowSprite) {
       this.scene.add(shadowSprite.object)
     }
 
+    this.world.addComponent(player, new Shadow(shadow));
 
-    const battleBackground = this.world.createEntity();
-    this.world.addComponent(battleBackground, new BattleBackgroundComponent())
 
-    this.world.addSystem(new KeyboardInputSystem());
-    this.world.addSystem(new PlayerMovementSystem(this.camera));
-    this.world.addSystem(new CollisionSystem(layout));
-    this.world.addSystem(new CameraFollowSystem(this.camera, player));
-    this.world.addSystem(new SpriteAnimationSystem());
-    this.world.addSystem(new RenderSyncSystem());
-    this.world.addSystem(new SpriteSortingSystem());
-    this.world.addSystem(new BattleBackgroundSystem(renderer));
-    this.world.addSystem(new ThreeRenderSystem(renderer, this.scene, this.camera));
+    // the camera should follow the shadow of the player not the player it self
+    this.getCameraTargetEntity = () => shadow
   }
 
   toggleWireframe(): boolean {

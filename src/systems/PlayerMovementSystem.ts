@@ -44,25 +44,22 @@ export class PlayerMovementSystem implements System {
       if (this.movement.lengthSq() > 0) {
         this.movement.normalize();
         const body = world.getComponent(entity, Collision);
+        const displacement = player.speed * deltaSeconds;
         if (body) {
-          body.displacement.copy(this.movement).multiplyScalar(player.speed * deltaSeconds);
+          body.displacement.copy(this.movement).multiplyScalar(displacement);
         }
         else {
-          transform.position.addScaledVector(this.movement, player.speed * deltaSeconds);
+          transform.position.addScaledVector(this.movement, displacement);
         }
       }
 
       if (input.jumping) {
-
         transform.position.y = 1;
-        transform.object3D.children.forEach(c => c.position.y = -1)
         console.debug('jumping ' + input.jumping)
       }
 
       if (input.jumped) {
-
         transform.position.y = 0;
-        transform.object3D.children.forEach(c => c.position.y = 0)
         console.debug('jumped ' + input.jumped)
       }
     }

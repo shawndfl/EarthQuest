@@ -3,6 +3,7 @@ import { Collision } from '../components/Collision';
 import { Transform } from '../components/Transform';
 import type { System, UpdateEvent } from '../ecs/World';
 import { TileLayoutSystem, tileSize } from './TileLayoutSystem';
+import { Shadow } from '../components/Shadow';
 
 export interface Bounds {
   start: Vector2;
@@ -19,8 +20,9 @@ export class CollisionSystem implements System {
   constructor(private readonly layout: TileLayoutSystem) { }
 
   update({ world }: UpdateEvent): void {
-    for (const [, { position }, body] of world.query(Transform, Collision)) {
+    for (const [, { position }, body, shadow] of world.query(Transform, Collision, Shadow)) {
       for (const axis of ['x', 'z'] as const) {
+
         const delta = body.displacement[axis];
 
         // if there is no displacement
@@ -44,6 +46,10 @@ export class CollisionSystem implements System {
           }
         }
         position[axis] += travel;
+        const shadowTransform = world.getComponent(shadow.childEntity, Transform);
+        if (shadowTransform) {
+          shadowTransform.position[axis] += travel;
+        }
       }
       body.displacement.set(0, 0, 0);
     }

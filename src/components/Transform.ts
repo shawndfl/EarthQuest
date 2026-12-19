@@ -8,11 +8,9 @@ export class Transform extends Component {
     return this.object3D.position;
   }
 
-  constructor(position: Vector3, parent?: Object3D) {
+  constructor(position: Vector3) {
     super()
     this.object3D.position.copy(position)
-    if (parent) {
-      parent.add(this.object3D)
-    }
+
   }
 }
