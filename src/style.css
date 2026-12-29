@@ -45,3 +45,17 @@ canvas {
   background: #bae6fd;
   color: #101826;
 }
+
+#interact {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  min-width: 5rem;
+  min-height: 2.8rem;
+  border: 1px solid #bca56e;
+  border-radius: .4rem;
+  background: #101826;
+  color: white;
+  cursor: pointer;
+}

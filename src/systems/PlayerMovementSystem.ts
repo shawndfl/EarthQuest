@@ -11,9 +11,10 @@ export class PlayerMovementSystem implements System {
   private readonly cameraForward = new Vector3();
   private readonly movement = new Vector3();
 
-  constructor(private readonly camera: Camera) { }
+  constructor(private readonly camera: Camera, private readonly movementLocked: () => boolean = () => false) { }
 
   update({ world, deltaSeconds }: UpdateEvent): void {
+    if (this.movementLocked()) return;
     this.camera.getWorldDirection(this.cameraForward);
     this.cameraForward.y = 0;
     this.cameraForward.normalize();

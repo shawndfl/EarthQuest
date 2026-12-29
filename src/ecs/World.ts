@@ -25,6 +25,8 @@ export class World {
     return entity;
   }
 
+  hasEntity(entity: Entity): boolean { return this.entities.has(entity); }
+
   destroyEntity(entity: Entity): void {
     this.entities.delete(entity);
     for (const store of this.components.values()) store.delete(entity);

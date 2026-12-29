@@ -1,0 +1,25 @@
+{
+  "id": "blacksmith",
+  "start": "greeting",
+  "defaults": { "title": "Blacksmith", "position": "bottom-right", "lockMovement": true },
+  "nodes": {
+    "greeting": {
+      "text": "Need a blade or just looking?",
+      "choices": [
+        {
+          "text": "Purchase sword (100 gold)",
+          "next": "purchase",
+          "conditions": [
+            { "type": "inventory.has", "data": { "itemId": "gold", "quantity": 100 } }
+          ],
+          "unavailable": "disable",
+          "events": [{ "type": "shop.purchase", "data": { "itemId": "steel_sword", "price": 100 } }]
+        },
+        { "text": "What do you sell?", "next": "explain" },
+        { "text": "Goodbye.", "next": null }
+      ]
+    },
+    "explain": { "text": "Steel swords, forged here in the village.", "next": "greeting" },
+    "purchase": { "text": "A fine choice. Keep it sharp.", "next": null }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "forest-boss",
+  "start": "intro",
+  "defaults": {
+    "title": "Forest Guardian",
+    "position": "top-center",
+    "lockMovement": true,
+    "charactersPerSecond": 30
+  },
+  "nodes": {
+    "intro": {
+      "text": "You have come too far into my forest.",
+      "onEnter": [{ "type": "animation.play", "data": { "animationId": "roar" } }],
+      "next": "challenge"
+    },
+    "challenge": {
+      "text": "Show me your strength!",
+      "onExit": [{ "type": "battle.start", "data": { "battleId": "forest_guardian" } }],
+      "next": null
+    }
+  }
+}

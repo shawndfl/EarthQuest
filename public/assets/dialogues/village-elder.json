@@ -1,0 +1,36 @@
+{
+  "id": "village-elder",
+  "start": "greeting",
+  "defaults": {
+    "title": "Village Elder",
+    "position": "bottom-center",
+    "charactersPerSecond": 35,
+    "lockMovement": true
+  },
+  "nodes": {
+    "greeting": {
+      "text": "Greetings, traveler. Will you help our village?",
+      "choices": [
+        { "text": "Yes, I will help.", "next": "accept" },
+        { "text": "Tell me more.", "next": "explain" },
+        { "text": "No, thank you.", "next": "decline" }
+      ]
+    },
+    "explain": { "text": "Monsters have invaded the eastern forest.", "next": "greeting" },
+    "accept": {
+      "text": "Take this sword. You will need it.",
+      "onEnter": [
+        { "type": "quest.start", "data": { "questId": "forest_mystery" } },
+        { "type": "inventory.add", "data": { "itemId": "iron_sword", "quantity": 1 } }
+      ],
+      "next": "farewell"
+    },
+    "decline": { "text": "Return if you change your mind.", "next": null },
+    "farewell": {
+      "title": "New Quest",
+      "position": "top-center",
+      "text": "Investigate the eastern forest.",
+      "next": null
+    }
+  }
+}

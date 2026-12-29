@@ -16,6 +16,7 @@ if (!wireframeButton) throw new Error('Wireframe button was not found');
 wireframeButton.addEventListener('click', () => {
   wireframeButton.setAttribute('aria-pressed', String(activeScene.toggleWireframe()));
 });
+document.querySelector<HTMLButtonElement>('#interact')?.addEventListener('click', () => activeScene.interact());
 
 function resize(): void {
   const width = canvas.clientWidth;

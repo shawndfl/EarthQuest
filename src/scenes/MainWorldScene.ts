@@ -22,12 +22,22 @@ import { BattleBackgroundSystem } from '../systems/BattleBackgroundSystem';
 import { BattleBackgroundComponent } from '../components/BattleBackgroundComponent';
 import { ShadowBuilder } from '../entities/ShadowBuilder';
 import { Shadow } from '../components/Shadow';
+import { Transform } from '../components/Transform';
+import { Renderable } from '../components/Renderable';
+import { DialogueTriggerComponent } from '../components/DialogueTriggerComponent';
+import { DialogueRepository } from '../dialogue/DialogueCore';
+import { assetManager } from '../assets';
+import { DialogueSystem } from '../systems/DialogueSystem';
+import { DialogueUISystem } from '../systems/DialogueUISystem';
+import { DialogueInteractionSystem } from '../systems/DialogueInteractionSystem';
 
 export class MainWorldScene implements GameScene {
   private readonly scene = new Scene();
   private readonly wireframeMaterial = new SpriteMaterial({ depthTest: false, depthWrite: false });
   private readonly camera = new OrthographicCamera(-8, 8, 5, -5, 0.1, 100);
   private readonly world = new World();
+  private readonly dialogue = new DialogueSystem(new DialogueRepository(), this.world);
+  private playerEntity?: Entity;
   private getCameraTargetEntity?: () => Entity;
 
   constructor(renderer: WebGLRenderer) {
@@ -76,12 +86,19 @@ export class MainWorldScene implements GameScene {
     void layout.load(this.scene).catch(console.error);
 
     this.createPlayer();
+    this.createDialogueNpc();
+    void Promise.all([
+      'village-elder', 'blacksmith', 'forest-boss',
+    ].map((id) => this.dialogue.repository.load(`dialogues/${id}.json`, (path) => assetManager.loadJson(path))))
+      .catch((error: unknown) => console.error('Could not load dialogues', error));
 
     const battleBackground = this.world.createEntity();
     this.world.addComponent(battleBackground, new BattleBackgroundComponent())
 
-    this.world.addSystem(new KeyboardInputSystem());
-    this.world.addSystem(new PlayerMovementSystem(this.camera));
+    this.world.addSystem(new KeyboardInputSystem(window, () => this.dialogue.movementLocked, () => this.dialogue.isActive));
+    this.world.addSystem(new DialogueInteractionSystem(this.dialogue));
+    this.world.addSystem(this.dialogue);
+    this.world.addSystem(new PlayerMovementSystem(this.camera, () => this.dialogue.movementLocked));
     this.world.addSystem(new CollisionSystem(layout));
     if (this.getCameraTargetEntity) {
       this.world.addSystem(new CameraFollowSystem(this.camera, this.getCameraTargetEntity()));
@@ -90,7 +107,35 @@ export class MainWorldScene implements GameScene {
     this.world.addSystem(new RenderSyncSystem());
     this.world.addSystem(new SpriteSortingSystem());
     this.world.addSystem(new BattleBackgroundSystem(renderer));
+    this.world.addSystem(new DialogueUISystem(this.dialogue));
     this.world.addSystem(new ThreeRenderSystem(renderer, this.scene, this.camera));
+  }
+
+  /**
+   * Creates a sample NPC
+   */
+  private createDialogueNpc(): void {
+    const entity = this.world.createEntity();
+
+    const position = new Vector3(6 * tileSize, 0.03, 4 * tileSize);
+    this.world.addComponent(entity, new Transform(position));
+
+    const sprite = this.world.addComponent(entity, new SpriteComponent('sprites/Sprite.json', {
+      animation: 'Forward', pixelsPerUnit: 16,
+    }));
+
+    this.world.addComponent(entity, new Renderable(sprite.object));
+    this.world.addComponent(entity, new DialogueTriggerComponent('village-elder', 'interaction', true, 1.8));
+    this.scene.add(sprite.object);
+  }
+
+  interact(): void {
+    if (this.dialogue.isActive) {
+      this.dialogue.confirm();
+      return;
+    }
+    if (this.playerEntity !== undefined && this.dialogue.repository.get('village-elder'))
+      this.dialogue.interact(this.playerEntity);
   }
 
   /**
@@ -108,6 +153,7 @@ export class MainWorldScene implements GameScene {
         pixelsPerUnit: 16,
       })
       .build();
+    this.playerEntity = player;
     const playerSprite = this.world.getComponent(player, SpriteComponent);
     if (playerSprite) {
       this.scene.add(playerSprite.object);
@@ -136,6 +182,7 @@ export class MainWorldScene implements GameScene {
 
   update(deltaSeconds: number): void {
     this.world.update(deltaSeconds);
+    this.dialogue.events.flush();
   }
 
   resize(width: number, height: number): void {

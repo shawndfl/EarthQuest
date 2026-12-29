@@ -1,0 +1,94 @@
+.dialogue-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  pointer-events: none;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+.dialogue-overlay.is-open {
+  display: grid;
+}
+.dialogue-box {
+  width: min(36rem, 100%);
+  max-height: min(70dvh, 42rem);
+  overflow: auto;
+  align-self: end;
+  justify-self: center;
+  pointer-events: auto;
+  color: #f7f0df;
+  background: rgb(12 18 30 / 93%);
+  border: 2px solid #bca56e;
+  border-radius: 0.65rem;
+  box-shadow: 0 0.7rem 2rem #0009;
+  padding: 1rem 1.2rem;
+  font:
+    1rem/1.5 Georgia,
+    serif;
+}
+.dialogue-box[data-position^='top'] {
+  align-self: start;
+}
+.dialogue-box[data-position^='center'] {
+  align-self: center;
+}
+.dialogue-box[data-position$='left'] {
+  justify-self: start;
+}
+.dialogue-box[data-position$='right'] {
+  justify-self: end;
+}
+.dialogue-title {
+  margin: 0 0 0.6rem;
+  color: #e8c87d;
+  font:
+    700 1.1rem/1.3 Georgia,
+    serif;
+}
+.dialogue-text {
+  margin: 0 0 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 2.5rem;
+}
+.dialogue-choices {
+  display: grid;
+  gap: 0.4rem;
+}
+.dialogue-choices button,
+.dialogue-continue {
+  min-height: 2.75rem;
+  color: inherit;
+  background: #24334a;
+  border: 1px solid #7e8a99;
+  border-radius: 0.35rem;
+  text-align: left;
+  padding: 0.45rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+.dialogue-choices button.is-selected,
+.dialogue-choices button:hover,
+.dialogue-continue:hover {
+  border-color: #e8c87d;
+  background: #3b4b60;
+}
+.dialogue-choices button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.dialogue-continue {
+  display: block;
+  margin-left: auto;
+}
+.dialogue-continue[hidden] {
+  display: none;
+}
+@media (max-width: 600px) {
+  .dialogue-box {
+    width: 100%;
+    max-height: 65dvh;
+    font-size: 0.95rem;
+  }
+}

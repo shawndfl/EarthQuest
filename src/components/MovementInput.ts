@@ -6,4 +6,5 @@ export class MovementInput extends Component {
   jumping = 0;
   jumped = 0;
   weapon = 0;
+  interact = 0;
 }
