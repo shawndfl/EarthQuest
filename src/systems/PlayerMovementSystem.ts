@@ -15,10 +15,12 @@ export class PlayerMovementSystem implements System {
 
   update({ world, deltaSeconds }: UpdateEvent): void {
     if (this.movementLocked()) return;
-    this.camera.getWorldDirection(this.cameraForward);
-    this.cameraForward.y = 0;
-    this.cameraForward.normalize();
-    this.cameraRight.crossVectors(this.cameraForward, this.camera.up).normalize();
+    // Screen right gives us a ground direction even when the camera points straight down.
+    this.camera.updateWorldMatrix(true, false);
+    this.cameraRight.setFromMatrixColumn(this.camera.matrixWorld, 0);
+    this.cameraRight.y = 0;
+    this.cameraRight.normalize();
+    this.cameraForward.set(this.cameraRight.z, 0, -this.cameraRight.x);
 
     // loop over all the players.
     for (const [entity, transform, player, input] of world.query(

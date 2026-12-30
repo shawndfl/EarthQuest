@@ -31,6 +31,8 @@ import { DialogueSystem } from '../systems/DialogueSystem';
 import { DialogueUISystem } from '../systems/DialogueUISystem';
 import { DialogueInteractionSystem } from '../systems/DialogueInteractionSystem';
 
+const PLAYER_SPAWN = new Vector3(5 * tileSize, 0.03, 4 * tileSize);
+
 export class MainWorldScene implements GameScene {
   private readonly scene = new Scene();
   private readonly wireframeMaterial = new SpriteMaterial({ depthTest: false, depthWrite: false });
@@ -54,8 +56,10 @@ export class MainWorldScene implements GameScene {
       );
     };
     this.scene.background = null;
-    this.camera.position.set(8, 8 * Math.sqrt(2 / 3), 8);
-    this.camera.lookAt(0, 0, 0);
+    this.camera.position.set(PLAYER_SPAWN.x, PLAYER_SPAWN.y + 12, PLAYER_SPAWN.z);
+    // Look down the Y axis with negative Z at the top of the screen.
+    this.camera.up.set(0, 0, -1);
+    this.camera.lookAt(PLAYER_SPAWN);
     this.camera.updateMatrixWorld();
 
 
@@ -101,7 +105,7 @@ export class MainWorldScene implements GameScene {
     this.world.addSystem(new PlayerMovementSystem(this.camera, () => this.dialogue.movementLocked));
     this.world.addSystem(new CollisionSystem(layout));
     if (this.getCameraTargetEntity) {
-      this.world.addSystem(new CameraFollowSystem(this.camera, this.getCameraTargetEntity()));
+      this.world.addSystem(new CameraFollowSystem(this.camera, this.getCameraTargetEntity(), PLAYER_SPAWN));
     }
     this.world.addSystem(new SpriteAnimationSystem());
     this.world.addSystem(new RenderSyncSystem());
@@ -142,10 +146,9 @@ export class MainWorldScene implements GameScene {
    * Creates the player and its shadow
    */
   createPlayer(): void {
-    const spawnPosition = new Vector3(5 * tileSize, 0.03, 4 * tileSize)
     // create the player
     const player = new PlayerBuilder(this.world)
-      .position(spawnPosition.x, spawnPosition.y, spawnPosition.z)
+      .position(PLAYER_SPAWN.x, PLAYER_SPAWN.y, PLAYER_SPAWN.z)
       .speed(5)
       .collision(0.22)
       .sprite('sprites/Sprite.json', {
@@ -160,7 +163,7 @@ export class MainWorldScene implements GameScene {
     }
 
     // create the shadow for the player
-    const shadow = new ShadowBuilder(this.world).position(spawnPosition.x, spawnPosition.y - .2, spawnPosition.z)
+    const shadow = new ShadowBuilder(this.world).position(PLAYER_SPAWN.x, PLAYER_SPAWN.y - .2, PLAYER_SPAWN.z)
       .build()
     const shadowSprite = this.world.getComponent(shadow, SpriteComponent);
     if (shadowSprite) {
