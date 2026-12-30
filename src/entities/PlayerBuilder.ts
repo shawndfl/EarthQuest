@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import { Collision } from '../components/Collision';
+import { BodyType, Collider2D, CollisionLayer } from '../components/Collider2D';
 import { MovementInput } from '../components/MovementInput';
 import { Player } from '../components/Player';
 import { Renderable } from '../components/Renderable';
@@ -48,7 +48,9 @@ export class PlayerBuilder {
     this.world.addComponent(entity, new MovementInput());
 
     if (this.collisionHalfWidth !== undefined) {
-      this.world.addComponent(entity, new Collision(this.collisionHalfWidth));
+      this.world.addComponent(entity, new Collider2D(this.collisionHalfWidth * 2,
+        this.collisionHalfWidth * 2, { bodyType: BodyType.Dynamic,
+          layer: CollisionLayer.Player }));
     }
 
     if (this.spriteConfig) {

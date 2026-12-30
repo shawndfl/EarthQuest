@@ -59,3 +59,21 @@ canvas {
   color: white;
   cursor: pointer;
 }
+#collision-debug {
+  position: fixed;
+  top: 5rem;
+  right: 1rem;
+  z-index: 20;
+}
+
+.collision-debug-stats {
+  position: fixed;
+  top: 10.5rem;
+  right: 1rem;
+  z-index: 20;
+  padding: .5rem;
+  color: white;
+  background: #000b;
+  font: 12px/1.4 monospace;
+  pointer-events: none;
+}

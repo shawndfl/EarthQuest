@@ -1,4 +1,4 @@
-import { Collision } from '../components/Collision';
+import { Collider2D } from '../components/Collider2D';
 import { Camera, Vector3 } from 'three';
 import type { System, UpdateEvent } from '../ecs/World';
 import { MovementInput } from '../components/MovementInput';
@@ -46,10 +46,11 @@ export class PlayerMovementSystem implements System {
       }
       if (this.movement.lengthSq() > 0) {
         this.movement.normalize();
-        const body = world.getComponent(entity, Collision);
+        const body = world.getComponent(entity, Collider2D);
         const displacement = player.speed * deltaSeconds;
         if (body) {
-          body.displacement.copy(this.movement).multiplyScalar(displacement);
+          body.displacement.x = this.movement.x * displacement;
+          body.displacement.y = this.movement.z * displacement;
         }
         else {
           transform.position.addScaledVector(this.movement, displacement);

@@ -75,4 +75,11 @@ export class TileLayoutSystem {
     const cell = this.rows[row]?.[column];
     return !this.ready || cell === undefined || this.solid.has(Number(cell));
   }
+
+  forEachSolid(callback: (column: number, row: number) => void): void {
+    if (!this.ready) return;
+    this.rows.forEach((row, z) => Array.from(row).forEach((cell, x) => {
+      if (this.solid.has(Number(cell))) callback(x, z);
+    }));
+  }
 }

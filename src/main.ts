@@ -17,6 +17,14 @@ wireframeButton.addEventListener('click', () => {
   wireframeButton.setAttribute('aria-pressed', String(activeScene.toggleWireframe()));
 });
 document.querySelector<HTMLButtonElement>('#interact')?.addEventListener('click', () => activeScene.interact());
+const collisionDebugButton = document.querySelector<HTMLButtonElement>('#collision-debug');
+collisionDebugButton?.addEventListener('click', () => {
+  collisionDebugButton.setAttribute('aria-pressed', String(activeScene.toggleCollisionDebug()));
+});
+window.addEventListener('keydown', (event) => {
+  if (event.key.toLowerCase() === 'c')
+    collisionDebugButton?.setAttribute('aria-pressed', String(activeScene.toggleCollisionDebug()));
+});
 
 function resize(): void {
   const width = canvas.clientWidth;

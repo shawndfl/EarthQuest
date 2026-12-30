@@ -1,5 +1,9 @@
-import { CollisionSystem } from '../systems/CollisionSystem';
-import { TileLayoutSystem, tileSize } from '../systems/TileLayoutSystem';
+import { CollisionSystem2D } from '../systems/CollisionSystem2D';
+import { CollisionDebugRenderer } from '../collision2d/CollisionDebugRenderer';
+import { addCollisionDemo } from './CollisionDemo';
+// import { Collider2D, CollisionLayer } from '../components/Collider2D';
+// import { TileLayoutSystem } from '../systems/TileLayoutSystem';
+import { tileSize } from '../systems/TileLayoutSystem';
 import {
   OrthographicCamera,
   Scene,
@@ -39,10 +43,16 @@ export class MainWorldScene implements GameScene {
   private readonly camera = new OrthographicCamera(-8, 8, 5, -5, 0.1, 100);
   private readonly world = new World();
   private readonly dialogue = new DialogueSystem(new DialogueRepository(), this.world);
+  private readonly collision = new CollisionSystem2D();
+  private readonly collisionDebug = new CollisionDebugRenderer(this.scene, this.collision.collision);
+  private readonly renderSystem: ThreeRenderSystem;
+  private accumulator = 0;
   private playerEntity?: Entity;
   private getCameraTargetEntity?: () => Entity;
 
   constructor(renderer: WebGLRenderer) {
+    this.renderSystem = new ThreeRenderSystem(renderer, this.scene, this.camera);
+    this.collision.attachDebugRenderer(this.collisionDebug);
     // Keep sprite billboarding and draw the two triangle outlines in sprite UV space.
     this.wireframeMaterial.onBeforeCompile = (shader) => {
       shader.vertexShader = 'varying vec2 wireUv;\n' + shader.vertexShader.replace(
@@ -63,6 +73,7 @@ export class MainWorldScene implements GameScene {
     this.camera.updateMatrixWorld();
 
 
+    /*
     const layout = new TileLayoutSystem([
       '000000000000000000000000000000000000',
       '01113111111111111111111111111111111',
@@ -87,9 +98,19 @@ export class MainWorldScene implements GameScene {
       '0000000003333333333333',
     ]);
 
-    void layout.load(this.scene).catch(console.error);
+    void layout.load(this.scene).then(() => {
+      layout.forEachSolid((column, row) => {
+        const entity = this.world.createEntity();
+        this.world.addComponent(entity, new Transform(new Vector3(column * tileSize, 0, row * tileSize)));
+        this.world.addComponent(entity, new Collider2D(tileSize, tileSize, {
+          layer: CollisionLayer.Environment,
+        }));
+      });
+    }).catch(console.error);
+    */
 
     this.createPlayer();
+    addCollisionDemo(this.world, this.scene, PLAYER_SPAWN);
     this.createDialogueNpc();
     void Promise.all([
       'village-elder', 'blacksmith', 'forest-boss',
@@ -103,7 +124,8 @@ export class MainWorldScene implements GameScene {
     this.world.addSystem(new DialogueInteractionSystem(this.dialogue));
     this.world.addSystem(this.dialogue);
     this.world.addSystem(new PlayerMovementSystem(this.camera, () => this.dialogue.movementLocked));
-    this.world.addSystem(new CollisionSystem(layout));
+    this.world.addSystem(this.collision);
+    this.world.addSystem({ update: () => this.collisionDebug.update() });
     if (this.getCameraTargetEntity) {
       this.world.addSystem(new CameraFollowSystem(this.camera, this.getCameraTargetEntity(), PLAYER_SPAWN));
     }
@@ -112,7 +134,6 @@ export class MainWorldScene implements GameScene {
     this.world.addSystem(new SpriteSortingSystem());
     this.world.addSystem(new BattleBackgroundSystem(renderer));
     this.world.addSystem(new DialogueUISystem(this.dialogue));
-    this.world.addSystem(new ThreeRenderSystem(renderer, this.scene, this.camera));
   }
 
   /**
@@ -183,9 +204,21 @@ export class MainWorldScene implements GameScene {
     return enabled;
   }
 
+  toggleCollisionDebug(): boolean {
+    const enabled = !this.collision.debugEnabled;
+    this.collision.setDebugEnabled(enabled);
+    return enabled;
+  }
+
   update(deltaSeconds: number): void {
-    this.world.update(deltaSeconds);
-    this.dialogue.events.flush();
+    const step = 1 / 60;
+    this.accumulator = Math.min(this.accumulator + deltaSeconds, .1);
+    while (this.accumulator >= step) {
+      this.world.update(step);
+      this.dialogue.events.flush();
+      this.accumulator -= step;
+    }
+    this.renderSystem.update({ world: this.world, deltaSeconds });
   }
 
   resize(width: number, height: number): void {
