@@ -9,14 +9,17 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:collision": "vitest run tests/collision2d",
+    "bench:collision": "vitest run tests/collision2d/benchmark.test.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
     "@types/three": "^0.187.0",
     "prettier": "3.10.1",
     "typescript": "~5.9.3",
-    "vite": "^7.2.2"
+    "vite": "^7.2.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@dimforge/rapier3d": "^0.21.0",
