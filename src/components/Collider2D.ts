@@ -4,8 +4,19 @@ import type { Vec2 } from '../collision2d/Geometry';
 export enum BodyType { Static, Dynamic }
 export enum CollisionType { Solid, Trigger }
 export enum CollisionLayer {
-  None = 0, Player = 1 << 0, Enemy = 1 << 1, Environment = 1 << 2,
-  Projectile = 1 << 3, Interactable = 1 << 4, NPC = 1 << 5, All = 0xFFFFFFFF,
+  None = 0,
+  Player = 1 << 0,
+  Enemy = 1 << 1,
+  Environment = 1 << 2,
+  Projectile = 1 << 3,
+  Interactable = 1 << 4,
+  NPC = 1 << 5,
+  GroundFloor = 1 << 6,
+  SecondFloor = 1 << 7,
+  ThirdFloor = 1 << 8,
+
+
+  All = 0xFFFFFFFF,
 }
 
 /** One footprint per entity. The displacement is consumed by CollisionSystem2D each tick. */
