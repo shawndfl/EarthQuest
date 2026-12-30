@@ -6,4 +6,5 @@ export default class Engine {
   update(dt: number): void;
 
   layers: BackgroundLayer[];
+  alpha: number[];
 }

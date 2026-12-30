@@ -1,120 +1,80 @@
 import * as THREE from 'three';
-
 import Engine from '../battleBackgrounds/engine';
 import bgDataUrl from '../assets/data/truncated_backgrounds.dat?url';
 import BackgroundLayer from '../battleBackgrounds/rom/background_layer';
 import ROM from '../battleBackgrounds/rom/rom';
-
-
+import type { BackgroundEntries } from '../battleBackgrounds/backgroundEntries';
 import type { System, UpdateEvent } from '../ecs/World';
 import { BattleBackgroundComponent } from '../components/BattleBackgroundComponent';
-/**
- * This system will create the background display in most battle scenes
- */
+
+function layerOpacity([first, second]: BackgroundEntries): number[] {
+  if (first && !second) return [1, 0];
+  if (!first && second) return [0, 1];
+  return [0.3, 0.3];
+}
+
+/** Draws the selected animated background layers before the world scene. */
 export class BattleBackgroundSystem implements System {
-  private _canvas2D?: HTMLCanvasElement;
-  private _bgScene = new THREE.Scene();
-  private _bgCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  private _bgTexture?: THREE.CanvasTexture;
+  private readonly canvas = document.createElement('canvas');
+  private readonly scene = new THREE.Scene();
+  private readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  private texture?: THREE.CanvasTexture;
+  private rom?: Promise<ROM>;
 
-  constructor(private _renderer: THREE.WebGLRenderer) {
-
-  }
+  constructor(private readonly renderer: THREE.WebGLRenderer) {}
 
   update({ world, deltaSeconds }: UpdateEvent): void {
-    for (let [_, battleBg] of world.query(BattleBackgroundComponent)) {
-      if (!battleBg.backgroundEngine && !battleBg.loadingBattlePromise) {
-        this.create(battleBg);
+    this.renderer.autoClear = false;
+    this.renderer.clear();
+    const background = world.query(BattleBackgroundComponent)[0]?.[1];
+    if (!background) return;
+    const engine = background.backgroundEngine;
+    if (!engine) {
+      if (!background.loadingBattlePromise && !background.loadError) {
+        background.loadingBattlePromise = this.buildBackground(background)
+          .catch((error: unknown) => {
+            background.loadError = error;
+            console.error('Error loading background', error);
+          })
+          .finally(() => { background.loadingBattlePromise = undefined; });
       }
-
-      if (!battleBg.loadingBattlePromise) {
-        battleBg.backgroundEngine?.update(deltaSeconds * 1000);
-        this.drawBackground();
-      }
-    }
-  }
-
-  create(battleBg: BattleBackgroundComponent): void {
-    if (!this._canvas2D) {
-      this._canvas2D = this.createCanvas2D();
-      document.body.append(this._canvas2D);
-    }
-
-    battleBg.loadingBattlePromise = this.buildBackground(battleBg)
-      .then(() => {
-        //disable loading screen
-      })
-      .catch((e) => {
-        console.error('Error loading background!', e);
-      });
-  }
-
-  protected async buildBackground(battleBg: BattleBackgroundComponent): Promise<void> {
-    const response = await fetch(bgDataUrl);
-    const buffer = await response.arrayBuffer();
-    const backgroundData = new Uint8Array(buffer);
-
-    const rom = new ROM(backgroundData);
-    const layer1 = new BackgroundLayer(271, rom);
-    const layer2 = new BackgroundLayer(269, rom);
-    const fps = 30;
-
-    battleBg.backgroundEngine = new Engine([layer1, layer2], {
-      fps: fps,
-      aspectRatio: 0,
-      frameSkip: 1,
-      alpha: [0.3, 0.3],
-      canvas: this._canvas2D,
-    });
-    battleBg.backgroundEngine.initialize();
-    // setup the a random back ground
-    battleBg.backgroundEngine.layers[0].loadEntry(Math.floor(Math.random() * 325));
-    battleBg.backgroundEngine.layers[1].loadEntry(Math.floor(Math.random() * 325));
-    battleBg.loadingBattlePromise = undefined;
-
-    // create the texture for this
-    this._bgTexture = new THREE.CanvasTexture(this._canvas2D);
-    this._bgTexture.colorSpace = THREE.SRGBColorSpace;
-    this._bgTexture.needsUpdate = true;
-    const bgMaterial = new THREE.MeshBasicMaterial({
-      map: this._bgTexture,
-      depthTest: false,
-      depthWrite: false,
-    });
-
-    const bgPlane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMaterial);
-
-    bgPlane.renderOrder = -999;
-    this._bgScene.add(bgPlane);
-  }
-
-  private createCanvas2D(): HTMLCanvasElement {
-    const canvas = document.createElement('canvas');
-    canvas.style.display = 'block';
-    canvas.style.position = 'fixed';
-    canvas.style.inset = '0';
-    canvas.style.width = '100vw';
-    canvas.style.height = '100dvh';
-    canvas.style.zIndex = '0';
-    canvas.style.pointerEvents = 'none';
-    canvas.width = 800;
-    canvas.height = 600;
-    return canvas;
-  }
-
-  protected drawBackground(): void {
-    if (!this._bgTexture) {
       return;
     }
 
-    this._bgTexture.needsUpdate = true;
-    this._renderer.autoClear = false;
+    const changed = background.entries.some((entry, index) => engine.layers[index].entry !== entry);
+    if (changed) {
+      background.entries.forEach((entry, index) => {
+        if (engine.layers[index].entry !== entry) engine.layers[index].loadEntry(entry);
+      });
+      engine.alpha = layerOpacity(background.entries);
+    }
+    engine.update(changed ? 1000 / 30 + 1 : deltaSeconds * 1000);
+    if (!this.texture) return;
+    this.texture.needsUpdate = true;
+    this.renderer.render(this.scene, this.camera);
+    this.renderer.clearDepth();
+  }
 
-    this._renderer.clear(true, true, true);
-
-    //this._renderer.autoClear = true;
-    this._renderer.render(this._bgScene, this._bgCamera);
-
-    this._renderer.clearDepth();
+  private async buildBackground(background: BattleBackgroundComponent): Promise<void> {
+    this.rom ??= fetch(bgDataUrl).then(async (response) => {
+      if (!response.ok) throw new Error(`Background data returned HTTP ${response.status}.`);
+      return new ROM(new Uint8Array(await response.arrayBuffer()));
+    });
+    const rom = await this.rom;
+    const layers = background.entries.map(entry => new BackgroundLayer(entry, rom));
+    const engine = new Engine(layers, {
+      fps: 30, aspectRatio: 0, frameSkip: 1, alpha: layerOpacity(background.entries), canvas: this.canvas,
+    });
+    engine.initialize();
+    engine.update(1000 / 30 + 1);
+    if (!this.texture) {
+      this.texture = new THREE.CanvasTexture(this.canvas);
+      this.texture.colorSpace = THREE.SRGBColorSpace;
+      const material = new THREE.MeshBasicMaterial({
+        map: this.texture, depthTest: false, depthWrite: false,
+      });
+      this.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material));
+    }
+    background.backgroundEngine = engine;
   }
 }

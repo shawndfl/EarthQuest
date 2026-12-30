@@ -1,13 +1,14 @@
 import { CollisionSystem2D } from '../systems/CollisionSystem2D';
 import { CollisionDebugRenderer } from '../collision2d/CollisionDebugRenderer';
-import { addCollisionDemo } from './CollisionDemo';
+import { addCollisionBoxes } from '../levels/addCollisionBoxes';
+import { PLAYER_COLLISION_HALF_WIDTH, type CollisionLayout } from '../levels/CollisionLayout';
+import { loadCollisionLayout } from '../levels/CollisionLayoutStore';
 // import { Collider2D, CollisionLayer } from '../components/Collider2D';
 // import { TileLayoutSystem } from '../systems/TileLayoutSystem';
 import { tileSize } from '../systems/TileLayoutSystem';
 import {
   OrthographicCamera,
   Scene,
-  SpriteMaterial,
   Vector3,
   WebGLRenderer,
 } from 'three';
@@ -35,41 +36,34 @@ import { DialogueSystem } from '../systems/DialogueSystem';
 import { DialogueUISystem } from '../systems/DialogueUISystem';
 import { DialogueInteractionSystem } from '../systems/DialogueInteractionSystem';
 
-const PLAYER_SPAWN = new Vector3(5 * tileSize, 0.03, 4 * tileSize);
-
 export class MainWorldScene implements GameScene {
   private readonly scene = new Scene();
-  private readonly wireframeMaterial = new SpriteMaterial({ depthTest: false, depthWrite: false });
   private readonly camera = new OrthographicCamera(-8, 8, 5, -5, 0.1, 100);
   private readonly world = new World();
   private readonly dialogue = new DialogueSystem(new DialogueRepository(), this.world);
   private readonly collision = new CollisionSystem2D();
   private readonly collisionDebug = new CollisionDebugRenderer(this.scene, this.collision.collision);
   private readonly renderSystem: ThreeRenderSystem;
+  private readonly backgroundSystem: BattleBackgroundSystem;
+  private readonly playerSpawn: Vector3;
   private accumulator = 0;
   private playerEntity?: Entity;
   private getCameraTargetEntity?: () => Entity;
 
-  constructor(renderer: WebGLRenderer) {
+  static async load(renderer: WebGLRenderer): Promise<MainWorldScene> {
+    return new MainWorldScene(renderer, await loadCollisionLayout());
+  }
+
+  private constructor(renderer: WebGLRenderer, layoutData: CollisionLayout) {
+    this.playerSpawn = new Vector3(layoutData.player.x, 0.03, layoutData.player.z);
     this.renderSystem = new ThreeRenderSystem(renderer, this.scene, this.camera);
+    this.backgroundSystem = new BattleBackgroundSystem(renderer);
     this.collision.attachDebugRenderer(this.collisionDebug);
-    // Keep sprite billboarding and draw the two triangle outlines in sprite UV space.
-    this.wireframeMaterial.onBeforeCompile = (shader) => {
-      shader.vertexShader = 'varying vec2 wireUv;\n' + shader.vertexShader.replace(
-        '#include <uv_vertex>', '#include <uv_vertex>\nwireUv = uv;',
-      );
-      shader.fragmentShader = 'varying vec2 wireUv;\n' + shader.fragmentShader.replace(
-        '#include <map_fragment>',
-        `vec2 border = min(wireUv, 1.0 - wireUv) / fwidth(wireUv);
-         float diagonal = wireUv.x - wireUv.y;
-         if (min(border.x, border.y) > 1.0 && abs(diagonal) > 0.5 * fwidth(diagonal)) discard;`,
-      );
-    };
     this.scene.background = null;
-    this.camera.position.set(PLAYER_SPAWN.x, PLAYER_SPAWN.y + 12, PLAYER_SPAWN.z);
+    this.camera.position.set(this.playerSpawn.x, this.playerSpawn.y + 12, this.playerSpawn.z);
     // Look down the Y axis with negative Z at the top of the screen.
     this.camera.up.set(0, 0, -1);
-    this.camera.lookAt(PLAYER_SPAWN);
+    this.camera.lookAt(this.playerSpawn);
     this.camera.updateMatrixWorld();
 
 
@@ -110,7 +104,7 @@ export class MainWorldScene implements GameScene {
     */
 
     this.createPlayer();
-    addCollisionDemo(this.world, this.scene, PLAYER_SPAWN);
+    addCollisionBoxes(this.world, this.scene, layoutData.boxes);
     this.createDialogueNpc();
     void Promise.all([
       'village-elder', 'blacksmith', 'forest-boss',
@@ -118,7 +112,7 @@ export class MainWorldScene implements GameScene {
       .catch((error: unknown) => console.error('Could not load dialogues', error));
 
     const battleBackground = this.world.createEntity();
-    this.world.addComponent(battleBackground, new BattleBackgroundComponent())
+    this.world.addComponent(battleBackground, new BattleBackgroundComponent(layoutData.backgrounds));
 
     this.world.addSystem(new KeyboardInputSystem(window, () => this.dialogue.movementLocked, () => this.dialogue.isActive));
     this.world.addSystem(new DialogueInteractionSystem(this.dialogue));
@@ -127,12 +121,11 @@ export class MainWorldScene implements GameScene {
     this.world.addSystem(this.collision);
     this.world.addSystem({ update: () => this.collisionDebug.update() });
     if (this.getCameraTargetEntity) {
-      this.world.addSystem(new CameraFollowSystem(this.camera, this.getCameraTargetEntity(), PLAYER_SPAWN));
+      this.world.addSystem(new CameraFollowSystem(this.camera, this.getCameraTargetEntity(), this.playerSpawn));
     }
     this.world.addSystem(new SpriteAnimationSystem());
     this.world.addSystem(new RenderSyncSystem());
     this.world.addSystem(new SpriteSortingSystem());
-    this.world.addSystem(new BattleBackgroundSystem(renderer));
     this.world.addSystem(new DialogueUISystem(this.dialogue));
   }
 
@@ -167,11 +160,12 @@ export class MainWorldScene implements GameScene {
    * Creates the player and its shadow
    */
   createPlayer(): void {
+    const { x, y, z } = this.playerSpawn;
     // create the player
     const player = new PlayerBuilder(this.world)
-      .position(PLAYER_SPAWN.x, PLAYER_SPAWN.y, PLAYER_SPAWN.z)
+      .position(x, y, z)
       .speed(5)
-      .collision(0.22)
+      .collision(PLAYER_COLLISION_HALF_WIDTH)
       .sprite('sprites/Sprite.json', {
         animation: 'Forward',
         pixelsPerUnit: 16,
@@ -184,7 +178,7 @@ export class MainWorldScene implements GameScene {
     }
 
     // create the shadow for the player
-    const shadow = new ShadowBuilder(this.world).position(PLAYER_SPAWN.x, PLAYER_SPAWN.y - .2, PLAYER_SPAWN.z)
+    const shadow = new ShadowBuilder(this.world).position(x, y - .2, z)
       .build()
     const shadowSprite = this.world.getComponent(shadow, SpriteComponent);
     if (shadowSprite) {
@@ -196,12 +190,6 @@ export class MainWorldScene implements GameScene {
 
     // the camera should follow the shadow of the player not the player it self
     this.getCameraTargetEntity = () => shadow
-  }
-
-  toggleWireframe(): boolean {
-    const enabled = this.scene.overrideMaterial === null;
-    this.scene.overrideMaterial = enabled ? this.wireframeMaterial : null;
-    return enabled;
   }
 
   toggleCollisionDebug(): boolean {
@@ -218,7 +206,9 @@ export class MainWorldScene implements GameScene {
       this.dialogue.events.flush();
       this.accumulator -= step;
     }
-    this.renderSystem.update({ world: this.world, deltaSeconds });
+    const event = { world: this.world, deltaSeconds };
+    this.backgroundSystem.update(event);
+    this.renderSystem.update(event);
   }
 
   resize(width: number, height: number): void {

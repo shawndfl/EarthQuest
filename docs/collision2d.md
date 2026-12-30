@@ -72,11 +72,27 @@ step emit enter and exit.
 ## Debugging and benchmark
 
 Press **C** or use the collision debug button to show collider outlines, requested and
-resolved movement, recent lifecycle events, and statistics. The main world loads the collision
-demo near the player spawn, with walls, a corner, a rotated wall, two pushable bodies, and a trigger.
+resolved movement, recent lifecycle events, and statistics.
 `CollisionSystem2D.setDebugEnabled` and `setDebugOptions` control the batched renderer,
 including optional AABB and QuadTree outlines.
 Run `npm run test:collision`, `npm test`, and `npm run bench:collision` for the checks.
+
+## Editing the main world collision layout
+
+Run `npm run dev` and open `/editor` in the game. Use **Draw box** and drag in the viewport,
+or use **Add box**. Select a box to drag or edit it, change its type, or delete it. Use
+**Place player** or the spawn fields to set the starting position. The arrow buttons cycle
+each battle background layer independently.
+
+**Save layout** stores the JSON in the current browser. **Play world** opens the game using
+that saved layout. **Export JSON** downloads the same format, and **Import JSON** lets you
+edit a downloaded layout. To ship a layout as the default, replace
+`public/assets/scenes/collision-layout.json` with the export. A saved browser layout overrides
+that default on the same origin.
+
+The version 1 JSON stores the player spawn and collision box centers in world X and Z,
+box width and depth in world units, clockwise rotation in degrees, and two battle background
+entry numbers. Box types are `wall`, `pushable`, and `trigger`.
 
 ## Current limits
 

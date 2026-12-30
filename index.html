@@ -7,10 +7,13 @@
     <title>Earth Quest ECS Playground</title>
   </head>
   <body>
-    <canvas id="canvas" aria-label="Top-down view of the main world"></canvas>
-    <button id="wireframe" type="button" aria-pressed="false">Wireframe</button>
-    <button id="interact" type="button" aria-label="Talk to nearby character">Talk (F)</button>
-    <button id="collision-debug" type="button" aria-pressed="false">Collision debug (C)</button>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="app"></div>
+    <template id="game-ui">
+      <canvas id="canvas" aria-label="Top-down view of the main world"></canvas>
+      <button id="interact" type="button" aria-label="Talk to nearby character">Talk (F)</button>
+      <button id="collision-debug" type="button" aria-pressed="false">Collision debug (C)</button>
+      <a id="open-editor" href="/editor">Collision editor</a>
+    </template>
+    <script type="module" src="/src/entry.ts"></script>
   </body>
 </html>

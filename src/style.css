@@ -29,23 +29,6 @@ canvas {
   z-index: 1;
 }
 
-#wireframe {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  padding: 0.6rem 1rem;
-  border: 1px solid #94a3b8;
-  border-radius: 0.4rem;
-  background: #101826;
-  color: white;
-  cursor: pointer;
-}
-
-#wireframe[aria-pressed='true'] {
-  background: #bae6fd;
-  color: #101826;
-}
-
 #interact {
   position: fixed;
   right: 1rem;
@@ -61,14 +44,14 @@ canvas {
 }
 #collision-debug {
   position: fixed;
-  top: 5rem;
+  top: 1rem;
   right: 1rem;
   z-index: 20;
 }
 
 .collision-debug-stats {
   position: fixed;
-  top: 10.5rem;
+  top: 3.5rem;
   right: 1rem;
   z-index: 20;
   padding: .5rem;
@@ -76,4 +59,18 @@ canvas {
   background: #000b;
   font: 12px/1.4 monospace;
   pointer-events: none;
+}
+
+#open-editor {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 5;
+  padding: .65rem .85rem;
+  border: 1px solid #94a3b8;
+  border-radius: .4rem;
+  background: #101826;
+  color: white;
+  font: 14px system-ui, sans-serif;
+  text-decoration: none;
 }
