@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "player": {
+    "x": 6.458,
+    "z": 5.044
+  },
+  "backgrounds": [
+    267,
+    272
+  ],
+  "boxes": [
+    {
+      "name": "East wall",
+      "kind": "wall",
+      "width": 1,
+      "depth": 6,
+      "x": 11.07,
+      "z": 5.483,
+      "rotation": 0
+    },
+    {
+      "name": "Corner wall",
+      "kind": "wall",
+      "width": 5,
+      "depth": 0.25,
+      "x": 9.071067811865476,
+      "z": 8.65685424949238,
+      "rotation": 0
+    },
+    {
+      "name": "Thin barrier",
+      "kind": "wall",
+      "width": 3,
+      "depth": 0.2,
+      "x": 4.0710678118654755,
+      "z": 3.6568542494923806,
+      "rotation": 0
+    },
+    {
+      "name": "Angled wall",
+      "kind": "wall",
+      "width": 2.5,
+      "depth": 0.3,
+      "x": 5.568,
+      "z": 7.726,
+      "rotation": 45
+    },
+    {
+      "name": "Large pushable",
+      "kind": "pushable",
+      "width": 1.8,
+      "depth": 1.8,
+      "x": 8.828,
+      "z": 2.784,
+      "rotation": 0
+    },
+    {
+      "name": "Small pushable",
+      "kind": "pushable",
+      "width": 0.8,
+      "depth": 0.8,
+      "x": 6.438,
+      "z": 2.923,
+      "rotation": 0
+    },
+    {
+      "name": "Trigger zone",
+      "kind": "trigger",
+      "width": 1.5,
+      "depth": 1.5,
+      "x": 8.255,
+      "z": 6.518,
+      "rotation": 0
+    },
+    {
+      "name": "Box 8",
+      "kind": "wall",
+      "width": 1.191,
+      "depth": 0.74,
+      "x": 12.198,
+      "z": 8.411,
+      "rotation": 0
+    },
+    {
+      "name": "Box 9",
+      "kind": "wall",
+      "width": 1.179,
+      "depth": 0.74,
+      "x": 12.135,
+      "z": 2.874,
+      "rotation": 0
+    }
+  ]
+}
